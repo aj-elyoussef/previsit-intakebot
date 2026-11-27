@@ -1,0 +1,11 @@
+[project]
+name = "previsit-intakebot"
+version = "1.0.0"
+description = "Conversational OPQRST patient intake chatbot that produces SOAP notes (Anthropic tool use + Streamlit)"
+authors = [{ name = "Ahmad Jamal El-Youssef" }]
+license = { text = "MIT" }
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

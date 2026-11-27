@@ -1,0 +1,53 @@
+{
+  "demographics": {
+    "age": 38,
+    "sex": "male",
+    "preferred_name": null
+  },
+  "chief_complaint": "Pain in my right knee",
+  "symptoms": [
+    {
+      "name": "knee pain",
+      "onset": "About 2 weeks ago after a long run, came on gradually",
+      "provocation": "Stairs and squatting",
+      "palliation": "Ice and rest",
+      "quality": "Dull ache",
+      "region": "Inside of the knee",
+      "radiation": "none - does not spread",
+      "severity": 6,
+      "timing": "Comes and goes, worse first thing in the morning",
+      "associated_symptoms": [],
+      "notes": [
+        "protocol:joint_pain#0",
+        "No fall, it just started after the run",
+        "protocol:joint_pain#1",
+        "A little swelling, no locking or giving way"
+      ]
+    }
+  ],
+  "past_medical_history": [
+    "Mild asthma"
+  ],
+  "medications": [
+    "Ventolin as needed",
+    "fish oil"
+  ],
+  "allergies": [
+    "penicillin - rash"
+  ],
+  "social_history": [
+    "Non-smoker",
+    "social drinker",
+    "office work"
+  ],
+  "family_history": [
+    "Mum has osteoarthritis"
+  ],
+  "denied_history": [],
+  "red_flags": [],
+  "patient_questions": [
+    "Is it safe to keep running?"
+  ],
+  "interview_complete": true,
+  "turn_count": 17
+}
