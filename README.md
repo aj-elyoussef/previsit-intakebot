@@ -22,7 +22,7 @@ PreVisit-IntakeBot runs a structured medical interview with the patient before a
 | **Stateful conversation management** | One typed `IntakeState` (Pydantic) is the single source of truth. Claude can only change it through **tool calls**, and each call is validated before it is merged. |
 | **Dynamic branching logic** | A deterministic planner (`next_focus`) works out the next missing OPQRST slot, any complaint-specific follow-ups (chest pain, headache, abdominal, back, cough, joint) and any history gaps. It feeds that back to Claude in **every tool result and system prompt**. |
 | **Unstructured chat to structured documentation** | A free-text conversation becomes validated JSON, which is then rendered **deterministically** into a SOAP note. Every line in the note traces back to a tool call. |
-| **Safety by design** | A rules-based red-flag scanner runs on every patient message, **separately from the LLM**, and raises an urgent-care banner (000 / Lifeline 13 11 14). The model is told not to diagnose. Assessment and Plan are left to the clinician. |
+| **Safety by design** | A rules-based red-flag scanner runs on every patient message, **separately from the LLM**, and raises an urgent-care banner (000 / Lifeline 13 11 14). The model is told not to diagnose. The clinician handles Assessment and Plan. |
 | **Testability** | An **offline engine** (no API key) uses the same planner and tool handlers. The Claude loop is tested against a scripted fake client, so CI needs no network. |
 
 ---
@@ -74,7 +74,7 @@ More detail is in [`docs/architecture.md`](docs/architecture.md).
 ## 🚀 Quick start
 
 ```bash
-git clone https://github.com/<your-username>/previsit-intakebot.git
+git clone https://github.com/aj-elyoussef/previsit-intakebot.git
 cd previsit-intakebot
 
 python -m venv .venv
@@ -162,7 +162,7 @@ previsit-intakebot/
 - **Deterministic planner beside the LLM.** The model handles language. Python decides what is missing. This makes branching predictable and testable, and stops the model "forgetting" to ask about allergies.
 - **Deterministic SOAP rendering.** The note is built from state, not generated, so it cannot contain findings the patient never reported.
 - **O / A / P left to the clinician.** A pre-visit tool only collects patient-reported subjective data. The Plan section lists **information gaps** and **patient questions** for the visit.
-- **Two independent safety layers.** Regex red-flag rules run on every message whatever the model does, and the model can raise flags as well.
+- **Two independent safety layers.** Regex red-flag rules run on every message, whatever the model does, and the model can raise flags as well.
 
 ## 🔭 Possible extensions
 
@@ -184,4 +184,4 @@ MIT © 2026 Ahmad Jamal El-Youssef. See [LICENSE](LICENSE).
 
 ## 👤 Author
 
-**Ahmad Jamal El-Youssef (AJ)**, Independent Researcher
+**Ahmad Jamal El-Youssef (AJ)**, AI Engineer
